@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Geolocalização</title>
+</head>
+<body>
+  <h1>Minha Localização</h1>
+  <button onclick="getLocation()">Mostrar Localização</button>
+  <p id="local"></p>
+
+  <script>
+    function getLocation() {
+      if (navigator.geolocation) {
+        navigator.geolocation.getCurrentPosition(showPosition, showError);
+      } else {
+        document.getElementById("local").innerText = "Geolocalização não é suportada neste navegador.";
+      }
+    }
+
+    function showPosition(position) {
+      const latitude = position.coords.latitude;
+      const longitude = position.coords.longitude;
+      document.getElementById("local").innerText = `Latitude: ${latitude}, Longitude: ${longitude}`;
+    }
+
+    function showError(error) {
+      switch(error.code) {
+        case error.PERMISSION_DENIED:
+          alert("Permissão negada para acessar a localização.");
+          break;
+        case error.POSITION_UNAVAILABLE:
+          alert("Informações de localização indisponíveis.");
+          break;
+        case error.TIMEOUT:
+          alert("Tempo limite ao tentar obter localização.");
+          break;
+        case error.UNKNOWN_ERROR:
+          alert("Erro desconhecido.");
+          break;
+      }
+    }
+  </script>
+</body>
+</html>
